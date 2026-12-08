@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Coupon Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- Board Entry Slip (shown when no board code is chosen or when switching boards) -->
+    <section id="boardGate" class="gate-wrap hidden" aria-label="Choose family board">
+      <div class="gate-card">
+        <div class="jot-tape" aria-hidden="true"></div>
+        <h1>Our Coupon Board</h1>
+        <p class="gate-desc">
+          Enter your family's board code to open it—or type any new code to start a board and share that code at home.
+        </p>
+
+        <form id="boardJoinForm" autocomplete="off" novalidate>
+          <label for="boardCodeInput" class="gate-label">Board code</label>
+          <div class="gate-input-row">
+            <input
+              type="text"
+              id="boardCodeInput"
+              class="code-field"
+              placeholder="e.g. HOME-482"
+              maxlength="24"
+              required
+            />
+            <button type="submit" class="pin-btn">Open board</button>
+          </div>
+          <p id="gateError" class="form-msg gate-err" role="alert"></p>
+        </form>
+
+        <div class="gate-alt">
+          <span>Need a fresh code?</span>
+          <button type="button" id="generateBoardBtn" class="text-action-btn">Generate a random board code</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Family Board View -->
+    <div id="boardApp" class="hidden">
+      <header class="masthead">
+        <div class="masthead-left">
+          <h1>Our Coupon Board</h1>
+          <p class="subtitle">Spare promo codes, GPay scratch cards, and family credit/debit card discounts.</p>
+        </div>
+
+        <div class="board-badge-box">
+          <div class="board-code-line">
+            <span class="board-code-caption">Board code:</span>
+            <strong id="activeBoardLabel" class="board-code-val">---</strong>
+          </div>
+          <div class="board-share-actions">
+            <button type="button" id="copyBoardCodeBtn" class="tiny-link-btn">copy code</button>
+            <span class="dot-sep">·</span>
+            <button type="button" id="copyBoardLinkBtn" class="tiny-link-btn">copy link</button>
+            <span class="dot-sep">·</span>
+            <button type="button" id="switchBoardBtn" class="tiny-link-btn">switch</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Always-open index card to jot down a coupon or card discount -->
+      <section class="jot-card" aria-label="Add a coupon or card offer">
+        <div class="jot-tape" aria-hidden="true"></div>
+        <form id="jotForm" autocomplete="off" novalidate>
+          <div class="jot-heading">
+            <span>Pin a coupon or card discount</span>
+            <span id="formMsg" class="form-msg" role="alert"></span>
+          </div>
+
+          <div class="jot-main-row">
+            <div class="field field-store">
+              <label for="brandInput">Where is it for?</label>
+              <input
+                type="text"
+                id="brandInput"
+                placeholder="Domino's, Flipkart..."
+                maxlength="60"
+                required
+              />
+            </div>
+
+            <div class="field field-note">
+              <label for="titleInput">What's the offer?</label>
+              <input
+                type="text"
+                id="titleInput"
+                placeholder="10% off on HDFC card, or 150 off above 500"
+                maxlength="160"
+              />
+            </div>
+
+            <div class="field field-code">
+              <label for="codeInput">Code <span class="quiet">(optional)</span></label>
+              <input
+                type="text"
+                id="codeInput"
+                class="code-field"
+                placeholder="blank if card offer"
+                maxlength="60"
+              />
+            </div>
+
+            <div class="field field-submit">
+              <button type="submit" id="pinBtn" class="pin-btn">Pin it</button>
+            </div>
+          </div>
+
+          <!-- 1-tap quick store shortcuts + whose card/coupon & expiry -->
+          <div class="jot-sub-row">
+            <div class="quick-stores">
+              <span class="quiet-label">Quick fill:</span>
+              <button type="button" class="quick-store-btn" data-store="Domino's">Domino's</button>
+              <button type="button" class="quick-store-btn" data-store="Swiggy">Swiggy</button>
+              <button type="button" class="quick-store-btn" data-store="Zomato">Zomato</button>
+              <button type="button" class="quick-store-btn" data-store="Amazon">Amazon</button>
+              <button type="button" class="quick-store-btn" data-store="Flipkart">Flipkart</button>
+              <button type="button" class="quick-store-btn" data-store="Blinkit">Blinkit</button>
+              <button type="button" class="quick-store-btn" data-store="BookMyShow">BookMyShow</button>
+            </div>
+
+            <div class="extra-inputs">
+              <label class="inline-field">
+                <span>Whose / From:</span>
+                <input type="text" id="authorInput" placeholder="e.g. Dad, Mom, Raj" maxlength="25" />
+              </label>
+              <label class="inline-field">
+                <span>Valid till:</span>
+                <input type="date" id="expiresInput" />
+              </label>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filter & search strip -->
+      <div class="toolbar">
+        <nav class="cat-links" id="catLinks" aria-label="Filter by type">
+          <button type="button" class="cat-link active" data-cat="All">All</button>
+          <button type="button" class="cat-link" data-cat="Food">Food</button>
+          <button type="button" class="cat-link" data-cat="Groceries">Groceries</button>
+          <button type="button" class="cat-link" data-cat="Shopping">Shopping</button>
+          <button type="button" class="cat-link" data-cat="Travel">Travel</button>
+          <button type="button" class="cat-link" data-cat="Entertainment">Entertainment</button>
+          <button type="button" class="cat-link" data-cat="Other">Other</button>
+        </nav>
+
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Find store, card, or person..."
+            aria-label="Find store, card, or person"
+          />
+        </div>
+      </div>
+
+      <!-- Active Clippings -->
+      <main>
+        <div id="activeGrid" class="clippings-grid"></div>
+
+        <div id="emptyBoard" class="empty-board hidden">
+          <p id="emptyText">
+            Nothing pinned on this board yet. Add a promo code or a family card offer above, and share your board code so everyone at home can see it.
+          </p>
+        </div>
+
+        <!-- Folded section for already-used / expired codes -->
+        <section id="usedSection" class="used-section hidden">
+          <button type="button" id="toggleUsedDrawer" class="used-heading-btn" aria-expanded="false">
+            <span id="usedHeadingText">Already used / expired (0)</span>
+            <span id="usedChevron">show</span>
+          </button>
+          <div id="usedGrid" class="clippings-grid used-grid hidden"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

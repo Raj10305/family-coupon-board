@@ -1,0 +1,14 @@
+name = "family-coupon-board"
+main = "src/worker.js"
+compatibility_date = "2026-12-03"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "family-coupons-db"
+database_id = "511112ba-bf4b-4c0c-99b1-94a5824db64d"

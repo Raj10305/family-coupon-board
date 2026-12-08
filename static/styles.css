@@ -1,0 +1,767 @@
+/*
+ * Family Coupon Board — Warm paper & ink stylesheet
+ */
+
+:root {
+  --paper-bg: #f2ece1;
+  --paper-dot: #d9d0c0;
+  --card-bg: #fffdf8;
+  --card-stub: #f8f3e8;
+  --card-offer-bg: #f4efe3;
+  --ink: #211e1a;
+  --ink-soft: #5c554b;
+  --ink-faint: #8a8175;
+  --rule: #cfc6b6;
+  --stamp-red: #b33922;
+  --stamp-red-bg: #fdf1ee;
+  --stamp-green: #26613b;
+  --stamp-green-bg: #eef6f0;
+  --stamp-amber: #7c5816;
+  --tape: rgba(235, 203, 139, 0.55);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-bg);
+  background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.2rem 1.25rem 4rem;
+}
+
+/* Board Gate (Enter / Create Board Code) */
+.gate-wrap {
+  min-height: 68vh;
+  display: grid;
+  place-items: center;
+}
+
+.gate-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 4px 5px 0 #dbd2c2;
+  padding: 1.7rem 1.6rem 1.45rem;
+}
+
+.gate-card h1 {
+  margin: 0 0 0.45rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.85rem;
+  line-height: 1.15;
+}
+
+.gate-desc {
+  margin: 0 0 1.2rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.gate-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 0.3rem;
+}
+
+.gate-input-row {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.gate-input-row input {
+  flex: 1;
+  height: 40px;
+  padding: 0 0.75rem;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #bfb6a6;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 2px;
+  font-size: 0.98rem;
+  outline: none;
+}
+
+.gate-input-row input:focus {
+  border-color: var(--stamp-red);
+}
+
+.gate-err {
+  min-height: 1.1rem;
+  margin: 0.45rem 0 0;
+}
+
+.gate-alt {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px dotted var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+}
+
+.text-action-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--stamp-red);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.text-action-btn:hover {
+  color: var(--ink);
+}
+
+/* Masthead & Board Code Tag */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.masthead h1 {
+  margin: 0;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0.3rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.board-badge-box {
+  background: var(--card-bg);
+  border: 1px solid #bfb6a6;
+  border-left: 3px solid var(--stamp-red);
+  border-radius: 2px;
+  padding: 0.42rem 0.72rem;
+  text-align: right;
+}
+
+.board-code-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.board-code-caption {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.board-code-val {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.board-share-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  margin-top: 0.1rem;
+}
+
+.tiny-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 0.71rem;
+  color: var(--stamp-red);
+  cursor: pointer;
+}
+
+.tiny-link-btn:hover {
+  text-decoration: underline;
+  color: var(--ink);
+}
+
+.dot-sep {
+  color: var(--rule);
+  font-size: 0.75rem;
+}
+
+/* Always-open Jot Card */
+.jot-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 3px 4px 0 #dbd2c2;
+  padding: 1.15rem 1.25rem 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.jot-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.2deg);
+  width: 92px;
+  height: 20px;
+  background: var(--tape);
+  border-left: 1px dashed rgba(160, 130, 80, 0.35);
+  border-right: 1px dashed rgba(160, 130, 80, 0.35);
+  pointer-events: none;
+}
+
+.jot-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  font-family: "Newsreader", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.form-msg {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--stamp-red);
+}
+
+.jot-main-row {
+  display: grid;
+  grid-template-columns: 1.15fr 1.85fr 1fr auto;
+  gap: 0.7rem;
+  align-items: end;
+}
+
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 0.28rem;
+}
+
+.quiet {
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 0.65rem;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid #bfb6a6;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 0.91rem;
+  outline: none;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.field input:focus {
+  border-color: var(--stamp-red);
+  background: #fffefa;
+}
+
+.code-field {
+  font-family: "IBM Plex Mono", "Courier New", monospace !important;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.code-field::placeholder {
+  text-transform: none;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-family: "DM Sans", sans-serif;
+}
+
+.pin-btn {
+  height: 38px;
+  padding: 0 1.15rem;
+  background: var(--ink);
+  color: #fffdf8;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+
+.gate-input-row .pin-btn {
+  height: 40px;
+}
+
+.pin-btn:hover {
+  background: var(--stamp-red);
+  border-color: var(--stamp-red);
+}
+
+.pin-btn:active {
+  transform: translateY(1px);
+}
+
+.jot-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dotted var(--rule);
+}
+
+.quick-stores {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.quiet-label {
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+  margin-right: 0.15rem;
+}
+
+.quick-store-btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  color: var(--ink-soft);
+  padding: 0.14rem 0.48rem;
+  font-family: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.quick-store-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--card-stub);
+}
+
+.extra-inputs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.inline-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.inline-field input {
+  border: none;
+  border-bottom: 1px dashed #b5ac9c;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  padding: 0.1rem 0.25rem;
+  width: 120px;
+  outline: none;
+}
+
+.inline-field input[type="date"] {
+  width: 124px;
+}
+
+.inline-field input:focus {
+  border-bottom-color: var(--ink);
+}
+
+/* Filter & Search Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.cat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+}
+
+.cat-link {
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.cat-link:hover {
+  color: var(--ink);
+}
+
+.cat-link.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--stamp-red);
+}
+
+.search-box input {
+  background: var(--card-bg);
+  border: 1px solid #bfb6a6;
+  border-radius: 2px;
+  padding: 0.36rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--ink);
+  width: 225px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--ink);
+}
+
+/* Coupon Clippings Grid */
+.clippings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 1rem;
+}
+
+.clipping {
+  position: relative;
+  background: var(--card-bg);
+  border: 1.5px solid #3c3730;
+  border-radius: 3px;
+  box-shadow: 2px 3px 0 #dcd3c3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.clipping-body {
+  padding: 0.95rem 1rem 0.8rem;
+}
+
+.clipping-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  padding-right: 1.3rem;
+}
+
+.store-title {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.expiry-tag {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 0.71rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.expiry-tag.soon {
+  color: var(--stamp-red);
+  font-weight: 600;
+}
+
+.delete-slip-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  background: none;
+  border: none;
+  color: #b0a798;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem 0.3rem;
+}
+
+.delete-slip-btn:hover {
+  color: var(--stamp-red);
+}
+
+.deal-line {
+  margin: 0.2rem 0 0;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.deal-extra {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+/* Scissor Cut-out Code Strip (for promo codes) */
+.code-strip {
+  margin: 0 0.85rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--card-stub);
+  border: 1.5px dashed #a89f90;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: all;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.code-strip:hover {
+  border-color: var(--ink);
+  background: #f3ece0;
+}
+
+.code-strip.copied {
+  border-color: var(--stamp-green);
+  background: var(--stamp-green-bg);
+}
+
+.code-value {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-label {
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--stamp-red);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.code-strip.copied .copy-label {
+  color: var(--stamp-green);
+}
+
+/* Card / Account Offer Strip (when there is no promo code) */
+.card-only-strip {
+  margin: 0 0.85rem;
+  padding: 0.46rem 0.65rem;
+  background: var(--card-offer-bg);
+  border: 1px solid #d5cab6;
+  border-left: 3px solid var(--stamp-amber);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--stamp-amber);
+}
+
+/* Clipping Footer */
+.clipping-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem 0.75rem;
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+}
+
+.byline {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.worked-stamp {
+  color: var(--stamp-green);
+  font-weight: 600;
+}
+
+.slip-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.slip-btn {
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.18rem 0.48rem;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.slip-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.slip-btn.worked-action:hover {
+  border-color: var(--stamp-green);
+  color: var(--stamp-green);
+  background: var(--stamp-green-bg);
+}
+
+.slip-btn.used-action:hover {
+  border-color: var(--stamp-red);
+  color: var(--stamp-red);
+  background: var(--stamp-red-bg);
+}
+
+/* Used / Expired Drawer */
+.used-section {
+  margin-top: 2.2rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--rule);
+}
+
+.used-heading-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.used-heading-btn:hover {
+  color: var(--ink);
+}
+
+.used-grid {
+  margin-top: 0.9rem;
+}
+
+.clipping.is-inactive {
+  opacity: 0.65;
+  box-shadow: none;
+  border-style: dashed;
+}
+
+.clipping.is-inactive .code-value {
+  text-decoration: line-through;
+}
+
+/* Empty Board Note */
+.empty-board {
+  border: 1.5px dashed var(--rule);
+  border-radius: 3px;
+  padding: 2.2rem 1.25rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-family: "Newsreader", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 780px) {
+  .masthead {
+    align-items: flex-start;
+  }
+  .board-badge-box {
+    text-align: left;
+  }
+  .board-code-line,
+  .board-share-actions {
+    justify-content: flex-start;
+  }
+  .jot-main-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .field-note {
+    grid-column: 1 / -1;
+  }
+  .field-submit {
+    grid-column: 1 / -1;
+  }
+  .pin-btn {
+    width: 100%;
+  }
+  .search-box,
+  .search-box input {
+    width: 100%;
+  }
+}
