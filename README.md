@@ -1,30 +1,42 @@
 # Family Coupon Board
 
-A warm, handmade paper-style coupon board for sharing spare promo codes, GPay/SMS scratch cards, and family credit/debit card discounts.
+**Live Website:** [https://family-coupon-board.raj10305.workers.dev](https://family-coupon-board.raj10305.workers.dev)
+
+A simple, handmade paper-style web app built for families to share spare promo codes (Domino's, Swiggy, Amazon, Blinkit, etc.), GPay/SMS scratch cards, and family credit/debit card discounts in one place.
+
+Instead of user accounts and passwords, each family shares a short **Board Code** (or a `?board=CODE` link) so everyone at home sees and updates the same board from their phone or laptop.
+
+---
 
 ## Features
 
-- **Shared Family Board Codes**: Open or generate a board code (e.g. `TULSI-509` or `HOME-482`) and share the code or `?board=...` link so everyone in the family sees the same board.
-- **Promo Codes & Card Discounts**: Promo codes are optional—leave the code blank for card/account offers (like *"10% off on Dad's HDFC card"*).
-- **Quick Inline Adding**: Always-open index card at the top with one-tap store shortcuts and remembered family member names.
-- **Worked & Mark Used**: Confirm multi-use codes still work, or mark single-use codes as redeemed so they move to the folded drawer below.
+- **Shared Family Board Code**: Enter a custom code (e.g. `HOME-482`) or generate a random one, then share the code or direct link with family members.
+- **Promo Codes & Card Offers**: Promo codes are optional—leave the code blank when sharing a card or account discount (e.g. *"10% off on Flipkart with Dad's HDFC card"*).
+- **Quick Inline Pinning**: Always-open index card at the top with one-tap store shortcuts, automatic category tagging, and remembered family member names.
+- **One-Tap Copy, Worked & Mark Used**: Click any dashed code strip to copy, mark multi-use codes as **Worked**, or **Mark used** on single-use codes to tuck them into the folded drawer below.
 
-## Run Locally (Python + SQLite)
+## Tech Stack
 
-```powershell
-cd c:\Users\Raj\.gemini\antigravity\scratch\coupon-hub
+- **Frontend**: Vanilla HTML5, CSS3, and JavaScript (`Newsreader`, `DM Sans`, and `IBM Plex Mono` typography, zero UI framework dependencies)
+- **Cloud Hosting & Backend**: Cloudflare Workers (ES Modules) + Cloudflare D1 (serverless SQLite)
+- **Local Offline Mode**: Python 3 + FastAPI + Uvicorn + SQLite (`app.py`)
+
+## Run Locally
+
+```bash
+git clone https://github.com/Raj10305/family-coupon-board.git
+cd family-coupon-board
+pip install -r requirements.txt
 python app.py
 ```
 
-Open **http://127.0.0.1:8000**.
+Then open `http://127.0.0.1:8000`.
 
-## Deploy Free to Cloudflare (Workers + D1 Cloud SQLite)
+## Deploy to Cloudflare Workers + D1
 
-```powershell
-cd c:\Users\Raj\.gemini\antigravity\scratch\coupon-hub
+```bash
+npm install
 npx wrangler login
-npx wrangler d1 create family-coupons-db
-# Paste the returned [[d1_databases]] block into wrangler.toml, then:
 npx wrangler d1 execute family-coupons-db --remote --file=schema.sql
 npx wrangler deploy
 ```
